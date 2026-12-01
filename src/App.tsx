@@ -1,20 +1,13 @@
 import { useState } from 'react';
-import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { SystemStatus } from './components/SystemStatus';
-import { About } from './components/About';
-import { SkillsUniverse } from './components/SkillsUniverse';
-import { FeaturedProjects } from './components/FeaturedProjects';
-import { HowIThink } from './components/HowIThink';
-import { ProblemSolving } from './components/ProblemSolving';
-import { AIAgents } from './components/AIAgents';
-import { Education } from './components/Education';
-import { Certifications } from './components/Certifications';
-import { ProofOfWork } from './components/ProofOfWork';
+import { ProjectsSection } from './components/ProjectsSection';
+import { SkillsMatrix } from './components/SkillsMatrix';
+import { ProblemSolvingSection } from './components/ProblemSolvingSection';
+import { ExperienceEducation } from './components/ExperienceEducation';
+import { ContactSection } from './components/ContactSection';
 import { RecruiterMode } from './components/RecruiterMode';
 import { ResumeModal } from './components/ResumeModal';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export function App() {
@@ -22,71 +15,46 @@ export function App() {
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#05070c] text-slate-100 relative font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Custom Minimal Glowing Cursor */}
-      <CustomCursor />
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 relative font-sans antialiased selection:bg-sky-400/20 selection:text-sky-200 flex flex-col">
+      {/* Skip Link for Keyboard Accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-zinc-100 focus:text-zinc-950 focus:text-xs focus:font-semibold"
+      >
+        Skip to content
+      </a>
 
-      {/* Navigation Header */}
+      {/* Sticky Navigation Header */}
       <Navbar
         recruiterMode={recruiterMode}
         setRecruiterMode={setRecruiterMode}
         onOpenResume={() => setResumeModalOpen(true)}
       />
 
-      {/* Conditional View: Recruiter Fast-Scan Mode vs Main Storytelling Portfolio */}
-      {recruiterMode ? (
-        <RecruiterMode
-          onExit={() => setRecruiterMode(false)}
-          onOpenResume={() => setResumeModalOpen(true)}
-        />
-      ) : (
-        <main className="space-y-0">
-          {/* Section 1: Hero & Futuristic AI Hologram */}
-          <Hero onOpenResume={() => setResumeModalOpen(true)} />
-
-          {/* Section 2: Developer System Status Console */}
-          <SystemStatus />
-
-          {/* Section 3: About the Builder & Visual Timeline */}
-          <About />
-
-          {/* Section 4: Technology Constellation Universe */}
-          <SkillsUniverse />
-
-          {/* Section 5: Featured Production Systems & Flagship JarvisOS */}
-          <FeaturedProjects />
-
-          {/* Section 6: How I Approach Problems Pipeline */}
-          <HowIThink />
-
-          {/* Section 7: Data Structures & Algorithmic Problem Solving Terminal */}
-          <ProblemSolving />
-
-          {/* Section 8: Exploring Intelligent Systems & Multi-Agent Network */}
-          <AIAgents />
-
-          {/* Section 9: Academic Background */}
-          <Education />
-
-          {/* Section 10: Specialized Training & Certifications */}
-          <Certifications />
-
-          {/* Section 11: Proof of Work (GitHub Repositories) */}
-          <ProofOfWork />
-
-          {/* Section 12: Recruiter Contact & Action CTAs */}
-          <Contact onOpenResume={() => setResumeModalOpen(true)} />
-        </main>
-      )}
+      {/* Main View or 10-Second Recruiter Brief */}
+      <div id="main-content" className="flex-1">
+        {recruiterMode ? (
+          <RecruiterMode
+            onExit={() => setRecruiterMode(false)}
+            onOpenResume={() => setResumeModalOpen(true)}
+          />
+        ) : (
+          <main>
+            <Hero onOpenResume={() => setResumeModalOpen(true)} />
+            <ProjectsSection />
+            <SkillsMatrix />
+            <ProblemSolvingSection />
+            <ExperienceEducation />
+            <ContactSection onOpenResume={() => setResumeModalOpen(true)} />
+          </main>
+        )}
+      </div>
 
       {/* Footer */}
       <Footer />
 
-      {/* Resume View & Download Modal */}
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
+      {/* Printable & Downloadable Resume Modal */}
+      <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
     </div>
   );
 }

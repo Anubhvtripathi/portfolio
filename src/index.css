@@ -4,152 +4,143 @@
 
 @layer base {
   :root {
-    --bg-main: #05070c;
-    --bg-card: #0b0f19;
-    --bg-card-hover: #111726;
-    --cyan-accent: #00f0ff;
-    --cyan-glow: rgba(0, 240, 255, 0.25);
-    --purple-accent: #8b5cf6;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-glow: rgba(0, 240, 255, 0.3);
+    --bg-canvas: #09090b;
+    --bg-surface: #111216;
+    --bg-elevated: #171920;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent-sky: #38bdf8;
+    --accent-emerald: #10b981;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: #f4f4f5;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    background-color: var(--bg-main);
-    color: #e2e8f0;
+    background-color: var(--bg-canvas);
+    color: #e4e4e7;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
   }
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
 }
 
-/* Cyber Grid Background */
-.bg-cyber-grid {
-  background-size: 40px 40px;
-  background-image: 
+/* Precision architectural drafting grid with soft radial vignette */
+.bg-precision-grid {
+  background-size: 48px 48px;
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 35%, transparent 100%);
 }
 
-.bg-cyber-dots {
-  background-image: radial-gradient(rgba(0, 240, 255, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Glassmorphism Cards */
-.glass-panel {
-  background: rgba(11, 15, 25, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Restrained architectural surface */
+.panel-surface {
+  background-color: rgba(17, 18, 22, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
-.glass-panel-glow {
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.08);
+.panel-surface:hover {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Hologram Keyframes */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+/* Subtle interactive spotlight hover tracked via CSS vars */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
 }
 
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-@keyframes float-gentle {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
-}
-
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(1000%); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spin-reverse 25s linear infinite;
-}
-
-.animate-float {
-  animation: float-gentle 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-.scanline-effect {
+.spotlight-card::before {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.6), transparent);
-  animation: scanline 8s linear infinite;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(56, 189, 248, 0.07),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
-/* Glowing text and borders */
-.text-cyan-glow {
-  color: #00f0ff;
-  text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
-.text-purple-glow {
-  color: #c084fc;
-  text-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+/* 3D Perspective helper for portrait tilt */
+.perspective-1000 {
+  perspective: 1000px;
 }
 
-.border-cyan-glow {
-  border-color: rgba(0, 240, 255, 0.3);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+/* Scroll reveal animation utility */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Custom Scrollbar */
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #05070c;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 240, 255, 0.1);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  height: 8px;
 }
 
-/* Reduced Motion Override */
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Print layout normalization for Resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
+
+/* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

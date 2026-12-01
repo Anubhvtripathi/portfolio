@@ -1,6 +1,12 @@
-import React from 'react';
-import { Sparkles, FileText, X } from 'lucide-react';
-import { PERSONAL_INFO, PROJECTS, SKILL_CATEGORIES } from '../data/portfolioData';
+import React, { useEffect } from 'react';
+import { ExternalLink, FileText, X } from 'lucide-react';
+import {
+  CERTIFICATIONS,
+  EDUCATION_ITEMS,
+  PERSONAL_INFO,
+  PROJECTS,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
 interface RecruiterModeProps {
   onExit: () => void;
@@ -8,172 +14,162 @@ interface RecruiterModeProps {
 }
 
 export const RecruiterMode: React.FC<RecruiterModeProps> = ({ onExit, onOpenResume }) => {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onExit();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onExit]);
+
+  const currentEdu = EDUCATION_ITEMS[0];
+
   return (
-    <div className="fixed inset-0 z-[90] bg-[#05070d] text-slate-100 overflow-y-auto pt-20 pb-16 px-4 sm:px-6 lg:px-8 font-sans animate-fadeIn">
-      {/* Top Banner Notice */}
-      <div className="max-w-5xl mx-auto mb-8 bg-amber-500/15 border border-amber-400/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
-        <div className="flex items-center gap-3">
-          <Sparkles className="w-6 h-6 text-amber-300 animate-pulse" />
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8 animate-fadeIn">
+      <div className="max-w-5xl mx-auto space-y-6">
+        {/* Top Brief Header */}
+        <div className="panel-surface rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border-sky-400/30">
           <div>
-            <div className="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">
-              RECRUITER EXECUTIVE DASHBOARD ACTIVE
+            <div className="font-mono text-xs text-sky-400 uppercase tracking-wider">
+              10-Second Recruiter Brief
             </div>
-            <div className="font-sans text-xs text-amber-200/80">
-              30-Second Fast-Scan Candidate Overview for Big Tech Technical Recruiters
+            <div className="text-xs text-zinc-400 mt-0.5">
+              Condensed single-screen overview of education, shipped projects, and core skills.
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={onExit}
+            className="px-3.5 py-2 rounded-lg bg-[#171920] border border-white/[0.12] hover:border-white/[0.24] text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition-colors"
+          >
+            <X className="w-4 h-4" />
+            <span>Back to Full Portfolio</span>
+          </button>
         </div>
 
-        <button
-          onClick={onExit}
-          className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-slate-200 font-mono text-xs font-semibold flex items-center gap-1.5 transition-all"
-        >
-          <X className="w-4 h-4 text-amber-400" />
-          <span>EXIT TO FULL INTERACTIVE PORTFOLIO</span>
-        </button>
-      </div>
-
-      <div className="max-w-5xl mx-auto space-y-8">
-        
-        {/* SECTION 1: WHO I AM */}
-        <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        {/* Identity Card */}
+        <div className="panel-surface rounded-2xl p-6 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-100">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-zinc-50">
                 {PERSONAL_INFO.name}
               </h1>
-              <div className="font-mono text-sm text-cyan-300 font-semibold mt-1">
-                {PERSONAL_INFO.role}
-              </div>
+              <p className="text-sm text-sky-400 mt-1">{PERSONAL_INFO.title}</p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={onOpenResume}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-mono text-xs font-bold flex items-center gap-2 shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:scale-105 transition-all"
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>View / Download Resume</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.07]">
+              <div className="font-mono text-[10px] uppercase text-zinc-500">Education</div>
+              <div className="mt-1 font-medium text-zinc-100">{currentEdu.specialization}</div>
+              <div className="text-zinc-400">{currentEdu.institution}</div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.07]">
+              <div className="font-mono text-[10px] uppercase text-zinc-500">CGPA &amp; Period</div>
+              <div className="mt-1 font-semibold text-zinc-100">{currentEdu.score}</div>
+              <div className="text-zinc-400">{currentEdu.period}</div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.07]">
+              <div className="font-mono text-[10px] uppercase text-zinc-500">Contact</div>
+              <div className="mt-1 font-medium text-sky-300 truncate">{PERSONAL_INFO.email}</div>
+              <div className="text-zinc-400">{PERSONAL_INFO.phone}</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Projects */}
+        <div className="space-y-3">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+            Selected Projects
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {PROJECTS.map((proj) => (
+              <div
+                key={proj.id}
+                className="panel-surface rounded-2xl p-5 flex flex-col justify-between gap-3"
               >
-                <FileText className="w-4 h-4" />
-                <span>DOWNLOAD RESUME</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500 block mb-1">DEGREE / INST</span>
-              <span className="text-slate-200 font-semibold">{PERSONAL_INFO.degree}</span>
-              <span className="text-cyan-400 block mt-0.5">{PERSONAL_INFO.university}</span>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500 block mb-1">ACADEMIC CGPA</span>
-              <span className="text-emerald-400 font-bold text-lg">{PERSONAL_INFO.cgpa} / 10.0</span>
-              <span className="text-slate-400 block mt-0.5">Aug 2024 — Present</span>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500 block mb-1">LOCATION & CONTACT</span>
-              <span className="text-slate-200 block">{PERSONAL_INFO.location}</span>
-              <span className="text-cyan-300 block font-sans truncate">{PERSONAL_INFO.email}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* SECTION 2: WHAT I BUILD */}
-        <div className="glass-panel rounded-3xl p-6 border border-slate-800 space-y-3">
-          <h3 className="font-mono text-xs text-amber-300 font-bold uppercase tracking-widest">
-            // WHAT I BUILD (CORE TECHNICAL DIRECTION)
-          </h3>
-          <p className="font-sans text-sm sm:text-base text-slate-300 leading-relaxed">
-            {PERSONAL_INFO.bio} Focuses on modular software architecture, multi-agent AI execution graphs, Pydantic type validation, and data science analytical modeling.
-          </p>
-        </div>
-
-        {/* SECTION 3: TOP PROJECTS */}
-        <div className="space-y-4">
-          <h3 className="font-mono text-xs text-cyan-400 font-bold uppercase tracking-widest">
-            // TOP FEATURED PROJECTS
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {PROJECTS.map((proj, pIdx) => (
-              <div key={pIdx} className="p-5 rounded-2xl glass-panel border border-slate-800 flex flex-col justify-between space-y-3">
-                <div>
-                  <div className="font-mono text-[10px] text-amber-300 font-bold uppercase mb-1">{proj.badge}</div>
-                  <h4 className="font-display font-bold text-lg text-slate-100">{proj.title}</h4>
-                  <p className="font-sans text-xs text-slate-400 mt-1">{proj.subtitle}</p>
-                  <p className="font-sans text-xs text-slate-300 mt-2 line-clamp-3">{proj.description}</p>
+                <div className="space-y-1.5">
+                  <div className="font-mono text-[11px] text-sky-400">{proj.badge}</div>
+                  <h3 className="font-display text-lg font-semibold text-zinc-100">{proj.title}</h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{proj.description}</p>
                 </div>
-                <div className="pt-3 border-t border-slate-800 font-mono text-[10px] text-cyan-400 flex items-center justify-between">
-                  <span>{proj.techStack.slice(0, 3).join(' • ')}</span>
-                  <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                    GITHUB →
-                  </a>
+
+                <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <span className="text-zinc-400">{proj.techStack.slice(0, 3).join(' · ')}</span>
+                  <div className="flex items-center gap-3">
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-emerald-300 hover:underline inline-flex items-center gap-1"
+                      >
+                        Live <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {proj.githubUrl && (
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sky-300 hover:underline inline-flex items-center gap-1"
+                      >
+                        Repo <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* SECTION 4: TECH STACK MATRIX */}
-        <div className="glass-panel rounded-3xl p-6 border border-slate-800 space-y-4">
-          <h3 className="font-mono text-xs text-purple-400 font-bold uppercase tracking-widest">
-            // SKILLS & TECHNICAL PROFICIENCY
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {SKILL_CATEGORIES.map((cat, cIdx) => (
-              <div key={cIdx} className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <div className="font-display font-bold text-sm text-slate-100 mb-2 border-b border-slate-800 pb-1">
-                  {cat.category}
-                </div>
-                <div className="space-y-1 font-mono text-xs text-slate-300">
-                  {cat.skills.map((s, sIdx) => (
-                    <div key={sIdx} className="flex items-center gap-1.5">
-                      <span className="text-cyan-400 text-[10px]">✓</span>
-                      <span>{s.name}</span>
-                    </div>
-                  ))}
+        {/* Skills Matrix */}
+        <div className="panel-surface rounded-2xl p-6 space-y-4">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+            Technical Skills
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.07]">
+                <div className="text-xs font-semibold text-zinc-100 mb-2">{cat.category}</div>
+                <div className="text-xs text-zinc-400 leading-relaxed">
+                  {cat.skills.map((s) => s.name).join(' · ')}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* SECTION 5: EDUCATION & CERTIFICATIONS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="glass-panel rounded-3xl p-6 border border-slate-800 space-y-2">
-            <h3 className="font-mono text-xs text-emerald-400 font-bold uppercase">EDUCATION</h3>
-            <div className="font-display font-bold text-base text-slate-100">{PERSONAL_INFO.degree}</div>
-            <div className="font-mono text-xs text-slate-400">{PERSONAL_INFO.university} (Aug 2024 — Present)</div>
-            <div className="font-mono text-xs text-emerald-300 font-bold">CGPA: {PERSONAL_INFO.cgpa}</div>
-          </div>
-
-          <div className="glass-panel rounded-3xl p-6 border border-slate-800 space-y-2">
-            <h3 className="font-mono text-xs text-purple-400 font-bold uppercase">CERTIFICATIONS & TRAINING</h3>
-            <div className="space-y-1 font-mono text-xs text-slate-300">
-              <div>• LOAI Launchpad: LLMs & Agentic AI (LPU)</div>
-              <div>• Infosys Springboard: Programming Using C++</div>
-              <div>• Infosys Springboard: Database Management System</div>
-              <div>• Neo Colab: Data Structures & Algorithms</div>
-            </div>
+        {/* Certifications */}
+        <div className="panel-surface rounded-2xl p-6 space-y-3">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+            Certifications &amp; Training
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            {CERTIFICATIONS.map((c) => (
+              <div
+                key={c.title}
+                className="p-3 rounded-lg bg-[#09090b] border border-white/[0.07] flex items-center justify-between gap-2"
+              >
+                <span className="text-zinc-200">{c.title}</span>
+                <span className="font-mono text-zinc-500 shrink-0">{c.date}</span>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* SECTION 6: CONTACT & LINKS */}
-        <div className="glass-panel rounded-3xl p-6 border border-cyan-500/30 text-center space-y-4">
-          <h3 className="font-display font-bold text-xl text-slate-100">
-            CONTACT ANUBHAV TRIPATHI
-          </h3>
-          <div className="flex flex-wrap justify-center items-center gap-4 font-mono text-xs">
-            <a href={`mailto:${PERSONAL_INFO.email}`} className="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400">
-              {PERSONAL_INFO.email}
-            </a>
-            <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700">
-              GitHub Profile
-            </a>
-            <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl bg-purple-950 text-purple-300 border border-purple-500/40">
-              LinkedIn Profile
-            </a>
-          </div>
-        </div>
-
       </div>
     </div>
   );
